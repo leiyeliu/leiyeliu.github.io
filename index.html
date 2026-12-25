@@ -1,0 +1,480 @@
+<!doctype html>
+<!--
+  怎么改内容
+  · class="en" 只在英文版显示，class="zh" 只在中文版显示；两种语言都一样的内容（例如论文标题）不用加。
+  · 默认英文。网址后面加 ?lang=zh 可以直接打开中文版。
+  · 改了 style.css 或 main.js 之后，把下面 ?v= 后面换成任意新值，访客刷新后才会马上用上新文件。
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Leiye Liu 刘垒烨</title>
+  <meta name="description" content="Leiye Liu (刘垒烨) is a PhD student at Dalian University of Technology working on computer vision: audio-visual segmentation, visual state space models and medical image analysis.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230b2b5c'/%3E%3Cpath d='M16 7 3 13l13 6 13-6zM8 17v5c4 4 12 4 16 0v-5l-8 4z' fill='%23fff'/%3E%3C/svg%3E">
+  <script>if (new URLSearchParams(location.search).get('lang') === 'zh') document.documentElement.lang = 'zh-CN';</script>
+  <link rel="stylesheet" href="style.css?v=76af2c7c">
+  <noscript><style>#works .year { display: block !important; } #works .papers > li { display: grid !important; } .switch { display: none; }</style></noscript>
+  <script src="main.js?v=50373748" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main"><span class="en">Skip to content</span><span class="zh">跳到正文</span></a>
+
+  <div class="bar">
+    <nav aria-label="Sections">
+      <a href="#about"><span class="en">About</span><span class="zh">关于</span></a>
+      <a href="#news"><span class="en">News</span><span class="zh">动态</span></a>
+      <a href="#education"><span class="en">Education</span><span class="zh">教育</span></a>
+      <a href="#works"><span class="en">Publications</span><span class="zh">成果</span></a>
+      <a href="#review"><span class="en">Reviewing</span><span class="zh">审稿</span></a>
+    </nav>
+    <div class="switch" role="group" aria-label="Language 语言">
+      <button type="button" data-lang="en" lang="en">EN</button>
+      <button type="button" data-lang="zh-CN" lang="zh-CN">中文</button>
+    </div>
+  </div>
+
+  <div class="deck">
+
+    <!-- ========== 侧边栏：个人信息 ========== -->
+    <aside aria-label="Profile">
+      <!-- 照片：把图片命名为 photo.jpg 放进同一个文件夹，再在这里加一行：
+           <img class="portrait" src="photo.jpg" alt="Leiye Liu"> -->
+      <div>
+        <h1 class="en">Leiye Liu <span lang="zh-CN">刘垒烨</span></h1>
+        <h1 class="zh">刘垒烨 <span lang="en">Leiye Liu</span></h1>
+        <p class="role en">PhD student<br>IIAU-OIP Lab<br>School of Information and Communication Engineering<br>Dalian University of Technology</p>
+        <p class="role zh">博士研究生<br>IIAU-OIP 教研室<br>大连理工大学<br>信息与通信工程学院</p>
+        <!-- 图标：鼠标移上去或用键盘选中时，显示 data-en / data-zh 里的说明 -->
+        <ul class="icons">
+          <li><a href="mailto:leiyeliu@mail.dlut.edu.cn" aria-label="Email 邮箱" data-en="leiyeliu@mail.dlut.edu.cn" data-zh="leiyeliu@mail.dlut.edu.cn"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a></li>
+          <li><button id="copy" type="button" aria-label="Copy email 复制邮箱" data-en="Copy email" data-zh="复制邮箱"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><g class="idle"><rect x="8.5" y="8.5" width="12.5" height="12.5" rx="2"/><path d="M15.5 8.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8.500a2 2 0 0 0 2 2h3.500"/></g><path class="tick" d="m4.500 12.500 5 5 10-11"/></svg></button></li>
+          <li><a href="https://scholar.google.com/citations?user=33WMMPYAAAAJ" aria-label="Google Scholar 谷歌学术" data-en="Google Scholar" data-zh="谷歌学术"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.242 13.769 0 9.500 12 0l12 9.500-5.242 4.269C17.548 11.249 14.978 9.500 12 9.500c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg></a></li>
+          <li><a href="https://orcid.org/0009-0003-9400-2428" aria-label="ORCID" data-en="ORCID" data-zh="ORCID"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.900c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg></a></li>
+          <li><a href="https://github.com/leiyeliu" aria-label="GitHub" data-en="GitHub" data-zh="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.420 0 8 3.580 8 8a8.013 8.013 0 0 1-5.450 7.590c-.4.080-.550-.170-.550-.380 0-.270.010-1.130.010-2.200 0-.750-.250-1.230-.540-1.480 1.780-.2 3.650-.880 3.650-3.950 0-.880-.310-1.590-.820-2.150.080-.2.360-1.020-.080-2.120 0 0-.670-.220-2.200.820-.640-.180-1.320-.270-2-.270-.680 0-1.360.090-2 .270-1.530-1.030-2.200-.820-2.200-.820-.440 1.100-.160 1.920-.080 2.120-.510.560-.820 1.280-.820 2.150 0 3.060 1.860 3.750 3.640 3.950-.230.2-.440.550-.510 1.070-.460.210-1.610.550-2.330-.660-.150-.240-.6-.830-1.230-.820-.670.010-.270.380.010.530.340.190.730.9.820 1.130.160.450.680 1.310 2.690.940 0 .670.010 1.300.010 1.490 0 .210-.150.450-.550.380A7.995 7.995 0 0 1 0 8c0-4.420 3.580-8 8-8Z"/></svg></a></li>
+        </ul>
+        <span class="aloud" role="status"></span>
+        <p class="on-paper">leiyeliu@mail.dlut.edu.cn</p>
+      </div>
+
+      <section class="awards">
+        <h2><span class="en">Awards</span><span class="zh">荣誉奖项</span></h2>
+        <ul>
+          <li><span class="en"><b>National First Prize</b> China Robot Competition, 2020</span><span class="zh"><b>国家一等奖</b> 2020 中国机器人大赛</span></li>
+          <li><span class="en"><b>National Third Prize</b> Chinese Collegiate Computing Competition, 2021</span><span class="zh"><b>国家三等奖</b> 2021 中国大学生计算机设计大赛</span></li>
+          <li><span class="en"><b>National Third Prize</b> 8th National Undergraduate Optoelectronic Design Contest</span><span class="zh"><b>国家三等奖</b> 第八届全国大学生光电设计竞赛</span></li>
+          <li><span class="en"><b>Outstanding Graduation Thesis</b> Dalian University of Technology</span><span class="zh"><b>优秀毕业论文</b> 大连理工大学</span></li>
+        </ul>
+        <p><span class="en">In total: 3 national, 5 provincial and 4 university-level awards.</span><span class="zh">共获国家级奖项 3 项、省级 5 项、校级 4 项。</span></p>
+      </section>
+    </aside>
+
+    <!-- ========== 正文 ========== -->
+    <main id="main">
+
+      <section id="about">
+        <h2><span class="en">About me</span><span class="zh">关于我</span></h2>
+        <div class="bio">
+          <p class="en">I am a PhD student at Dalian University of Technology, working in the IIAU-OIP Lab, part of the IIAU group led by Prof. Huchuan Lu. My advisors are Assoc. Prof. Yongri Piao and Assoc. Prof. Miao Zhang. My research is in computer vision, and I currently focus on:</p>
+          <p class="zh">我是大连理工大学信息与通信工程学院的博士研究生，所在的 IIAU-OIP 教研室隶属于卢湖川教授带领的 IIAU 实验室，导师是朴永日副教授和张淼副教授。我的研究方向是计算机视觉，目前主要关注：</p>
+          <ul class="topics">
+            <li>
+              <span class="en"><b>Audio-visual segmentation:</b> finding, segmenting and tracking the objects that make a sound in video</span>
+              <span class="zh"><b>音视频分割：</b>在视频里找出、分割并跟踪正在发声的物体</span>
+            </li>
+            <li>
+              <span class="en"><b>Visual state space models:</b> Mamba-style models that adapt to the structure of images and video</span>
+              <span class="zh"><b>视觉状态空间模型：</b>让 Mamba 这类模型适应图像和视频本身的结构</span>
+            </li>
+            <li>
+              <span class="en"><b>Medical image analysis:</b> organ segmentation, and survival prediction from pathology slides and genomic data</span>
+              <span class="zh"><b>医学影像分析：</b>器官分割，以及用病理切片和基因数据预测患者生存期</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="pair">
+        <section id="news">
+          <h2><span class="en">News</span><span class="zh">最新动态</span></h2>
+          <!-- 从近到远排列，每条动态一个 <li> -->
+          <ul class="dated">
+            <li><b>2026.11</b><p><span class="en">H2S (<em>oral</em>) and SAMOT were published at ACM Multimedia 2026.</span><span class="zh">H2S（<em>口头报告</em>）和 SAMOT 在 ACM Multimedia 2026 发表。</span></p></li>
+            <li><b>2026.11</b><p><span class="en">Di-Graph, our work on survival analysis, is online in IEEE JBHI.</span><span class="zh">生存期分析工作 Di-Graph 在 IEEE JBHI 在线发表。</span></p></li>
+            <li><b>2026.09</b><p><span class="en">AdaSurvMamba was published at MICCAI 2026.</span><span class="zh">AdaSurvMamba 在 MICCAI 2026 发表。</span></p></li>
+            <li><b>2025.06</b><p><span class="en">DefMamba was published at CVPR 2025.</span><span class="zh">DefMamba 在 CVPR 2025 发表。</span></p></li>
+          </ul>
+        </section>
+
+        <section id="education">
+          <h2><span class="en">Education</span><span class="zh">教育经历</span></h2>
+          <p class="school en"><b>Dalian University of Technology</b><br>School of Information and Communication Engineering</p>
+          <p class="school zh"><b>大连理工大学</b><br>信息与通信工程学院</p>
+          <!-- 从近到远排列，每段经历一个 <li> -->
+          <ul class="dated">
+            <li><b><span class="en">2024 – now</span><span class="zh">2024 – 至今</span></b><p><span class="en">PhD student (combined master’s–PhD program)</span><span class="zh">博士研究生（硕博连读）</span></p></li>
+            <li><b>2022 – 2024</b><p><span class="en">Master’s student</span><span class="zh">硕士研究生</span></p></li>
+            <li><b>2018 – 2022</b><p><span class="en">Undergraduate student</span><span class="zh">本科</span></p></li>
+          </ul>
+        </section>
+      </div>
+
+      <section id="works" class="show-first">
+        <div class="head">
+          <h2><span class="en">Publications</span><span class="zh">学术成果</span></h2>
+          <div class="switch" role="group" aria-label="Filter papers 筛选论文">
+            <button type="button" data-show="first"><span class="en">First author</span><span class="zh">一作论文</span> <i></i></button>
+            <button type="button" data-show="other"><span class="en">Other</span><span class="zh">其他论文</span> <i></i></button>
+          </div>
+        </div>
+        <p class="legend"><span class="en">† Equal contribution</span><span class="zh">† 共同第一作者</span></p>
+
+        <!-- 每一年是一个 .year，每篇论文是一个 <li>；一作或共同一作写成 <li class="first">，会归到“一作”那一组，篇数自动统计。
+             论文配图放在 images 文件夹，写在 .mark 里的简称后面；海报和幻灯片放在 files 文件夹。 -->
+        <div class="year">
+          <h3>2026</h3>
+          <ol class="papers">
+            <li class="first">
+              <div class="mark"><b>ACM MM</b>
+                <a href="images/h2s.jpg" aria-label="Enlarge figure 放大图片"><img src="images/h2s.jpg" width="1399" height="1374" alt="Motivation of H2S: earlier methods mix up overlapping sounds, H2S separates them and follows each object" loading="lazy"></a></div>
+              <div>
+                <h4 lang="en"><a href="https://doi.org/10.1145/3767308.3834908">Hear to See: Discerning Stateful Listening for Audio-Visual Instance Segmentation</a></h4>
+                <p lang="en"><b>Leiye Liu</b>, Miao Zhang, Jiahong Jiang, Jingjing Li, Jialong Zhong, Kai Peng, Tingwei Liu, Wei Ji, Yongri Piao, Huchuan Lu</p>
+                <p lang="en">ACM International Conference on Multimedia (ACM MM), 2026, <span class="keep">pp. 6425–6434</span> <em><span class="en">Oral</span><span class="zh">口头报告</span></em></p>
+                <p class="gist en">H2S separates overlapping sounds, links each one to the right object, and keeps tracking it when audio and video fall out of sync. It reaches 48.54 mAP on AVISeg with a ResNet-50 backbone.</p>
+                <p class="gist zh">H2S 把混在一起的声音拆开，找到每个声音对应的物体，并在音画不同步时保持稳定跟踪。以 ResNet-50 为骨干，在 AVISeg 上达到 48.54 mAP。</p>
+                <div class="links">
+                  <a href="https://doi.org/10.1145/3767308.3834908"><span class="en">Paper</span><span class="zh">论文</span></a>
+                  <a href="https://arxiv.org/abs/2608.03264">arXiv</a>
+                  <a href="https://github.com/leiyeliu/H2S"><span class="en">Code</span><span class="zh">代码</span></a>
+                  <a href="files/h2s-poster.pdf" title="PDF, 10.8 MB"><span class="en">Poster</span><span class="zh">海报</span></a>
+                  <a href="files/h2s-slides.pdf" title="PDF, 8.3 MB"><span class="en">Slides</span><span class="zh">幻灯片</span></a>
+                  <details><summary>BibTeX</summary><pre lang="en">@inproceedings{liu2026h2s,
+  title     = {Hear to See: Discerning Stateful Listening for Audio-Visual Instance Segmentation},
+  author    = {Liu, Leiye and Zhang, Miao and Jiang, Jiahong and Li, Jingjing and Zhong, Jialong and Peng, Kai and Liu, Tingwei and Ji, Wei and Piao, Yongri and Lu, Huchuan},
+  booktitle = {Proceedings of the 34th ACM International Conference on Multimedia},
+  pages     = {6425--6434},
+  year      = {2026},
+  doi       = {10.1145/3767308.3834908}
+}</pre></details>
+                </div>
+              </div>
+            </li>
+            <li class="first">
+              <div class="mark"><b>JBHI</b>
+                <a href="images/digraph.jpg" aria-label="Enlarge figure 放大图片"><img src="images/digraph.jpg" width="1400" height="826" alt="Motivation of Di-Graph: slides and genes are fused as a graph, then distilled into a slide-only model" loading="lazy"></a></div>
+              <div>
+                <h4 lang="en"><a href="https://doi.org/10.1109/JBHI.2026.3756435">Distilling Hierarchical Reasoning from Pathogenomic Graphs for Survival Analysis</a></h4>
+                <p lang="en"><b>Leiye Liu</b>†, Xinyu Liu†, Miao Zhang, Yongri Piao, Weibing Sun, Feng Tian, Huan Bi, Huchuan Lu</p>
+                <p lang="en">IEEE Journal of Biomedical and Health Informatics, 2026, early access</p>
+                <p class="gist en">Di-Graph fuses pathology slides and genomic data in one graph to predict patient survival, then distills what it learns into a model that needs only the slides.</p>
+                <p class="gist zh">Di-Graph 用图结构融合病理切片和基因数据来预测患者生存期，再把学到的知识蒸馏给只需要切片的模型。</p>
+                <div class="links">
+                  <a href="https://doi.org/10.1109/JBHI.2026.3756435"><span class="en">Paper</span><span class="zh">论文</span></a>
+                  <a href="https://github.com/1-2-3-72/Di-Graph"><span class="en">Code</span><span class="zh">代码</span></a>
+                  <details><summary>BibTeX</summary><pre lang="en">@article{liu2026digraph,
+  title   = {Distilling Hierarchical Reasoning from Pathogenomic Graphs for Survival Analysis},
+  author  = {Liu, Leiye and Liu, Xinyu and Zhang, Miao and Piao, Yongri and Sun, Weibing and Tian, Feng and Bi, Huan and Lu, Huchuan},
+  journal = {IEEE Journal of Biomedical and Health Informatics},
+  pages   = {1--14},
+  year    = {2026},
+  doi     = {10.1109/JBHI.2026.3756435}
+}</pre></details>
+                </div>
+              </div>
+            </li>
+            <li class="first">
+              <div class="mark"><b>Neurocomputing</b>
+                <a href="images/csag.jpg" aria-label="Enlarge figure 放大图片"><img src="images/csag.jpg" width="1399" height="527" alt="Motivation of CSAG: earlier methods segment the man instead of the gun that makes the sound" loading="lazy"></a></div>
+              <div>
+                <h4 lang="en"><a href="https://doi.org/10.1016/j.neucom.2026.135290">Cooperative Semantic Alignment and Guidance for Audio-Visual Segmentation</a></h4>
+                <p lang="en">Xianghao Dong†, <b>Leiye Liu</b>†, Miao Zhang, Yongri Piao</p>
+                <p lang="en">Neurocomputing, vol. 708, article 135290, January 2027 (available online)</p>
+                <p class="gist en">CSAG finds the objects that are really making a sound, even when a silent object stands out more, then uses the audio to sharpen their outlines.</p>
+                <p class="gist zh">CSAG 先找准真正在发声的物体，不被更显眼但没有声音的物体误导，再用声音信息把分割边界修得更清晰。</p>
+                <div class="links">
+                  <a href="https://doi.org/10.1016/j.neucom.2026.135290"><span class="en">Paper</span><span class="zh">论文</span></a>
+                  <details><summary>BibTeX</summary><pre lang="en">@article{dong2027cooperative,
+  title   = {Cooperative Semantic Alignment and Guidance for Audio-Visual Segmentation},
+  author  = {Dong, Xianghao and Liu, Leiye and Zhang, Miao and Piao, Yongri},
+  journal = {Neurocomputing},
+  volume  = {708},
+  pages   = {135290},
+  year    = {2027},
+  doi     = {10.1016/j.neucom.2026.135290}
+}</pre></details>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="mark"><b>ACM MM</b>
+                <a href="images/samot.jpg" aria-label="Enlarge figure 放大图片"><img src="images/samot.jpg" width="1400" height="607" alt="Motivation of SAMOT: a man and a dog take turns making sounds, so the active object keeps changing" loading="lazy"></a></div>
+              <div>
+                <h4 lang="en"><a href="https://doi.org/10.1145/3767308.3834906">SAMOT: State-Aware Step Modulation and Optimal Transport Matching for Audio-Visual Instance Segmentation</a></h4>
+                <p lang="en">Kai Peng†, Yunzhe Shen†, Miao Zhang, <b>Leiye Liu</b>, Wei Ji, Jingjing Li, Yongri Piao, Huchuan Lu</p>
+                <p lang="en">ACM International Conference on Multimedia (ACM MM), 2026, <span class="keep">pp. 8096–8105</span></p>
+                <div class="links">
+                  <a href="https://doi.org/10.1145/3767308.3834906"><span class="en">Paper</span><span class="zh">论文</span></a>
+                  <a href="https://arxiv.org/abs/2608.08147">arXiv</a>
+                  <a href="files/samot-poster.pdf" title="PDF, 1.6 MB"><span class="en">Poster</span><span class="zh">海报</span></a>
+                  <details><summary>BibTeX</summary><pre lang="en">@inproceedings{peng2026samot,
+  title     = {SAMOT: State-Aware Step Modulation and Optimal Transport Matching for Audio-Visual Instance Segmentation},
+  author    = {Peng, Kai and Shen, Yunzhe and Zhang, Miao and Liu, Leiye and Ji, Wei and Li, Jingjing and Piao, Yongri and Lu, Huchuan},
+  booktitle = {Proceedings of the 34th ACM International Conference on Multimedia},
+  pages     = {8096--8105},
+  year      = {2026},
+  doi       = {10.1145/3767308.3834906}
+}</pre></details>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="mark"><b>ICML</b>
+                <a href="images/structmampose.jpg" aria-label="Enlarge figure 放大图片"><img src="images/structmampose.jpg" width="1400" height="1548" alt="Motivation of StructMamPose: flattened joints and a single viewpoint both confuse the model" loading="lazy"></a></div>
+              <div>
+                <h4 lang="en"><a href="https://openreview.net/forum?id=2T0kl2qQKB">StructMamPose: From Sequential Perception to Structural Reasoning for 3D Human Pose Estimation</a></h4>
+                <p lang="en">Jiahong Jiang, Miao Zhang, Jingjing Li, <b>Leiye Liu</b>, Yao Cui, Wei Ji, Yongri Piao, Huchuan Lu</p>
+                <p lang="en">International Conference on Machine Learning (ICML), 2026</p>
+                <div class="links">
+                  <a href="https://openreview.net/forum?id=2T0kl2qQKB"><span class="en">Paper</span><span class="zh">论文</span></a>
+                  <a href="https://github.com/JJHss6/StructMamPose"><span class="en">Code</span><span class="zh">代码</span></a>
+                  <details><summary>BibTeX</summary><pre lang="en">@inproceedings{jiang2026structmampose,
+  title     = {StructMamPose: From Sequential Perception to Structural Reasoning for 3D Human Pose Estimation},
+  author    = {Jiang, Jiahong and Zhang, Miao and Li, Jingjing and Liu, Leiye and Cui, Yao and Ji, Wei and Piao, Yongri and Lu, Huchuan},
+  booktitle = {Forty-third International Conference on Machine Learning},
+  year      = {2026},
+  url       = {https://openreview.net/forum?id=2T0kl2qQKB}
+}</pre></details>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="mark"><b>MICCAI</b></div>
+              <div>
+                <h4 lang="en"><a href="https://doi.org/10.1007/978-3-032-38172-9_2">AdaSurvMamba: Dynamic Fusion and Semantic Scanning for Multimodal Survival Analysis</a></h4>
+                <p lang="en">Jialong Zhong, Tingwei Liu, Baokun Yue, Jingjing Li, Yongri Piao, Miao Zhang, <b>Leiye Liu</b>, Jiahong Jiang, Wei Ji, Huchuan Lu</p>
+                <p lang="en">Medical Image Computing and Computer Assisted Intervention (MICCAI), 2026, <span class="keep">pp. 14–24</span></p>
+                <div class="links">
+                  <a href="https://doi.org/10.1007/978-3-032-38172-9_2"><span class="en">Paper</span><span class="zh">论文</span></a>
+                  <a href="https://arxiv.org/abs/2607.16260">arXiv</a>
+                  <a href="https://github.com/zjlGO/AdaSurvMamba"><span class="en">Code</span><span class="zh">代码</span></a>
+                  <details><summary>BibTeX</summary><pre lang="en">@inproceedings{zhong2026adasurvmamba,
+  title     = {AdaSurvMamba: Dynamic Fusion and Semantic Scanning for Multimodal Survival Analysis},
+  author    = {Zhong, Jialong and Liu, Tingwei and Yue, Baokun and Li, Jingjing and Piao, Yongri and Zhang, Miao and Liu, Leiye and Jiang, Jiahong and Ji, Wei and Lu, Huchuan},
+  booktitle = {Medical Image Computing and Computer Assisted Intervention -- MICCAI 2026},
+  pages     = {14--24},
+  year      = {2026},
+  doi       = {10.1007/978-3-032-38172-9_2}
+}</pre></details>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="mark"><b>TIP</b></div>
+              <div>
+                <h4 lang="en"><a href="https://doi.org/10.1109/TIP.2026.3746987">Frequency-Domain Decomposition and Recomposition for Robust Audio-Visual Segmentation</a></h4>
+                <p lang="en">Kai Peng, Yunzhe Shen, Miao Zhang, Jia Wang, <b>Leiye Liu</b>, Wei Ji, Jingjing Li, Yongri Piao, Huchuan Lu</p>
+                <p lang="en">IEEE Transactions on Image Processing, vol. 35, <span class="keep">pp. 11364–11376</span>, 2026</p>
+                <div class="links">
+                  <a href="https://doi.org/10.1109/TIP.2026.3746987"><span class="en">Paper</span><span class="zh">论文</span></a>
+                  <a href="https://arxiv.org/abs/2509.18912">arXiv</a>
+                  <a href="https://github.com/happylife-pk/FAVS"><span class="en">Code</span><span class="zh">代码</span></a>
+                  <details><summary>BibTeX</summary><pre lang="en">@article{peng2026favs,
+  title   = {Frequency-Domain Decomposition and Recomposition for Robust Audio-Visual Segmentation},
+  author  = {Peng, Kai and Shen, Yunzhe and Zhang, Miao and Wang, Jia and Liu, Leiye and Ji, Wei and Li, Jingjing and Piao, Yongri and Lu, Huchuan},
+  journal = {IEEE Transactions on Image Processing},
+  volume  = {35},
+  pages   = {11364--11376},
+  year    = {2026},
+  doi     = {10.1109/TIP.2026.3746987}
+}</pre></details>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="mark"><b>TMM</b>
+                <a href="images/sdavs.jpg" aria-label="Enlarge figure 放大图片"><img src="images/sdavs.jpg" width="1400" height="564" alt="Motivation of SDAVS: audio noise leads earlier methods to segment the wrong object" loading="lazy"></a></div>
+              <div>
+                <h4 lang="en"><a href="https://doi.org/10.1109/TMM.2026.3701207">Selective Noise Suppression and Discriminative Mutual Interaction for Robust Audio-Visual Segmentation</a></h4>
+                <p lang="en">Kai Peng†, Yunzhe Shen†, Miao Zhang, <b>Leiye Liu</b>, Yidong Han, Wei Ji, Jingjing Li, Yongri Piao, Huchuan Lu</p>
+                <p lang="en">IEEE Transactions on Multimedia, vol. 28, <span class="keep">pp. 9989–10001</span>, 2026</p>
+                <div class="links">
+                  <a href="https://doi.org/10.1109/TMM.2026.3701207"><span class="en">Paper</span><span class="zh">论文</span></a>
+                  <a href="https://arxiv.org/abs/2603.14203">arXiv</a>
+                  <a href="https://github.com/happylife-pk/SDAVS"><span class="en">Code</span><span class="zh">代码</span></a>
+                  <details><summary>BibTeX</summary><pre lang="en">@article{peng2026sdavs,
+  title   = {Selective Noise Suppression and Discriminative Mutual Interaction for Robust Audio-Visual Segmentation},
+  author  = {Peng, Kai and Shen, Yunzhe and Zhang, Miao and Liu, Leiye and Han, Yidong and Ji, Wei and Li, Jingjing and Piao, Yongri and Lu, Huchuan},
+  journal = {IEEE Transactions on Multimedia},
+  volume  = {28},
+  pages   = {9989--10001},
+  year    = {2026},
+  doi     = {10.1109/TMM.2026.3701207}
+}</pre></details>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="mark"><b>MedIA</b>
+                <a href="images/featstaindiff.jpg" aria-label="Enlarge figure 放大图片"><img src="images/featstaindiff.jpg" width="1400" height="391" alt="Motivation of FeatStainDiff: translating features rather than pixels from H&amp;E to IHC staining" loading="lazy"></a></div>
+              <div>
+                <h4 lang="en"><a href="https://doi.org/10.1016/j.media.2026.104138">Diffusion-Based Cross-Staining Feature Transformation for Whole Slide Image Analysis: From H&amp;E to IHC Representation Learning</a></h4>
+                <p lang="en">Jialong Zhong, Miao Zhang, <b>Leiye Liu</b>, Tingwei Liu, Jiahong Jiang, Yongri Piao, Rui Xu, Feng Tian, Weibing Sun, Huan Bi, Huchuan Lu</p>
+                <p lang="en">Medical Image Analysis, vol. 112, article 104138, July 2026</p>
+                <div class="links">
+                  <a href="https://doi.org/10.1016/j.media.2026.104138"><span class="en">Paper</span><span class="zh">论文</span></a>
+                  <details><summary>BibTeX</summary><pre lang="en">@article{zhong2026featstaindiff,
+  title   = {Diffusion-Based Cross-Staining Feature Transformation for Whole Slide Image Analysis: From H\&amp;E to IHC Representation Learning},
+  author  = {Zhong, Jialong and Zhang, Miao and Liu, Leiye and Liu, Tingwei and Jiang, Jiahong and Piao, Yongri and Xu, Rui and Tian, Feng and Sun, Weibing and Bi, Huan and Lu, Huchuan},
+  journal = {Medical Image Analysis},
+  volume  = {112},
+  pages   = {104138},
+  year    = {2026},
+  doi     = {10.1016/j.media.2026.104138}
+}</pre></details>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="mark"><b>JBHI</b>
+                <a href="images/classsensitive.jpg" aria-label="Enlarge figure 放大图片"><img src="images/classsensitive.jpg" width="1400" height="1128" alt="Existing semi-supervised methods compared with the class-sensitive approach" loading="lazy"></a></div>
+              <div>
+                <h4 lang="en"><a href="https://doi.org/10.1109/JBHI.2026.3702069">Class Sensitive Calibration and Discrepancy-Aware Synthesis for Semi-Supervised Medical Image Segmentation</a></h4>
+                <p lang="en">Tingwei Liu†, Ning Ma†, Yongri Piao, <b>Leiye Liu</b>, Miao Zhang, Weibing Sun, Feng Tian, Huan Bi, Huchuan Lu</p>
+                <p lang="en">IEEE Journal of Biomedical and Health Informatics, 2026, early access</p>
+                <div class="links">
+                  <a href="https://doi.org/10.1109/JBHI.2026.3702069"><span class="en">Paper</span><span class="zh">论文</span></a>
+                  <details><summary>BibTeX</summary><pre lang="en">@article{liu2026class,
+  title   = {Class Sensitive Calibration and Discrepancy-Aware Synthesis for Semi-Supervised Medical Image Segmentation},
+  author  = {Liu, Tingwei and Ma, Ning and Piao, Yongri and Liu, Leiye and Zhang, Miao and Sun, Weibing and Tian, Feng and Bi, Huan and Lu, Huchuan},
+  journal = {IEEE Journal of Biomedical and Health Informatics},
+  pages   = {1--14},
+  year    = {2026},
+  doi     = {10.1109/JBHI.2026.3702069}
+}</pre></details>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="mark"><b>PR</b>
+                <a href="images/prostate.jpg" aria-label="Enlarge figure 放大图片"><img src="images/prostate.jpg" width="1400" height="471" alt="Attention to the core and the boundary changes over the denoising steps, unlike in earlier methods" loading="lazy"></a></div>
+              <div>
+                <h4 lang="en"><a href="https://doi.org/10.1016/j.patcog.2026.115260">Dynamic Region Focus Meets Temporal Distillation: A One-Step Diffusion Model for Prostate Segmentation</a></h4>
+                <p lang="en">Tingwei Liu, Fengqi Liu, Miao Zhang, <b>Leiye Liu</b>, Jialong Zhong, Yongri Piao, Weibing Sun, Feng Tian, Huan Bi, Huchuan Lu</p>
+                <p lang="en">Pattern Recognition, vol. 184, article 115260, April 2027 (available online)</p>
+                <div class="links">
+                  <a href="https://doi.org/10.1016/j.patcog.2026.115260"><span class="en">Paper</span><span class="zh">论文</span></a>
+                  <details><summary>BibTeX</summary><pre lang="en">@article{liu2027dynamic,
+  title   = {Dynamic Region Focus Meets Temporal Distillation: A One-Step Diffusion Model for Prostate Segmentation},
+  author  = {Liu, Tingwei and Liu, Fengqi and Zhang, Miao and Liu, Leiye and Zhong, Jialong and Piao, Yongri and Sun, Weibing and Tian, Feng and Bi, Huan and Lu, Huchuan},
+  journal = {Pattern Recognition},
+  volume  = {184},
+  pages   = {115260},
+  year    = {2027},
+  doi     = {10.1016/j.patcog.2026.115260}
+}</pre></details>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="year">
+          <h3>2025</h3>
+          <ol class="papers">
+            <li class="first">
+              <div class="mark"><b>CVPR</b>
+                <a href="images/defmamba.jpg" aria-label="Enlarge figure 放大图片"><img src="images/defmamba.jpg" width="1399" height="1270" alt="Motivation of DefMamba: fixed scanning orders compared with deformable scanning that follows the object" loading="lazy"></a></div>
+              <div>
+                <h4 lang="en"><a href="https://openaccess.thecvf.com/content/CVPR2025/html/Liu_DefMamba_Deformable_Visual_State_Space_Model_CVPR_2025_paper.html">DefMamba: Deformable Visual State Space Model</a></h4>
+                <p lang="en"><b>Leiye Liu</b>, Miao Zhang, Jihao Yin, Tingwei Liu, Wei Ji, Yongri Piao, Huchuan Lu</p>
+                <p lang="en">IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2025, <span class="keep">pp. 8838–8847</span></p>
+                <p class="gist en">DefMamba is a vision backbone whose scanning path bends to follow image content, instead of reading every image in a fixed order.</p>
+                <p class="gist zh">DefMamba 是一种视觉骨干网络，扫描路径会随图像内容变形，不再按固定顺序读取每张图像。</p>
+                <div class="links">
+                  <a href="https://openaccess.thecvf.com/content/CVPR2025/html/Liu_DefMamba_Deformable_Visual_State_Space_Model_CVPR_2025_paper.html"><span class="en">Paper</span><span class="zh">论文</span></a>
+                  <a href="https://arxiv.org/abs/2504.05794">arXiv</a>
+                  <a href="https://github.com/leiyeliu/DefMamba"><span class="en">Code</span><span class="zh">代码</span></a>
+                  <a href="files/defmamba-poster.pdf" title="PDF, 9.6 MB"><span class="en">Poster</span><span class="zh">海报</span></a>
+                  <details><summary>BibTeX</summary><pre lang="en">@inproceedings{liu2025defmamba,
+  title     = {DefMamba: Deformable Visual State Space Model},
+  author    = {Liu, Leiye and Zhang, Miao and Yin, Jihao and Liu, Tingwei and Ji, Wei and Piao, Yongri and Lu, Huchuan},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages     = {8838--8847},
+  year      = {2025}
+}</pre></details>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="year">
+          <h3>2024</h3>
+          <ol class="papers">
+            <li>
+              <div class="mark"><b>MICCAI</b></div>
+              <div>
+                <h4 lang="en"><a href="https://doi.org/10.1007/978-3-031-72111-3_10">CriDiff: Criss-Cross Injection Diffusion Framework via Generative Pre-train for Prostate Segmentation</a></h4>
+                <p lang="en">Tingwei Liu, Miao Zhang, <b>Leiye Liu</b>, Jialong Zhong, Shuyao Wang, Yongri Piao, Huchuan Lu</p>
+                <p lang="en">Medical Image Computing and Computer Assisted Intervention (MICCAI), 2024, <span class="keep">pp. 102–112</span></p>
+                <div class="links">
+                  <a href="https://doi.org/10.1007/978-3-031-72111-3_10"><span class="en">Paper</span><span class="zh">论文</span></a>
+                  <a href="https://arxiv.org/abs/2406.14186">arXiv</a>
+                  <a href="https://github.com/LiuTingWed/CriDiff"><span class="en">Code</span><span class="zh">代码</span></a>
+                  <details><summary>BibTeX</summary><pre lang="en">@inproceedings{liu2024cridiff,
+  title     = {CriDiff: Criss-Cross Injection Diffusion Framework via Generative Pre-train for Prostate Segmentation},
+  author    = {Liu, Tingwei and Zhang, Miao and Liu, Leiye and Zhong, Jialong and Wang, Shuyao and Piao, Yongri and Lu, Huchuan},
+  booktitle = {Medical Image Computing and Computer Assisted Intervention -- MICCAI 2024},
+  pages     = {102--112},
+  year      = {2024},
+  doi       = {10.1007/978-3-031-72111-3_10}
+}</pre></details>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="review">
+        <h2><span class="en">Reviewing</span><span class="zh">审稿服务</span></h2>
+        <!-- 每一年一个 .term，左边期刊、右边会议；某一年没有期刊就只留会议那一块 -->
+        <div class="term">
+          <h3>2026</h3>
+          <div>
+            <h4><span class="en">Journals</span><span class="zh">期刊</span></h4>
+            <ul lang="en">
+              <li><b>TVCG</b> IEEE Transactions on Visualization and Computer Graphics</li>
+              <li><b>TCSVT</b> IEEE Transactions on Circuits and Systems for Video Technology</li>
+              <li><b>TOMM</b> ACM Transactions on Multimedia Computing, Communications, and Applications</li>
+            </ul>
+          </div>
+          <div class="conf">
+            <h4><span class="en">Conferences</span><span class="zh">会议</span></h4>
+            <ul lang="en">
+              <li><b>CVPR</b> IEEE/CVF Conference on Computer Vision and Pattern Recognition</li>
+              <li><b>ICLR</b> International Conference on Learning Representations</li>
+              <li><b>AAAI</b> AAAI Conference on Artificial Intelligence</li>
+            </ul>
+          </div>
+        </div>
+        <div class="term">
+          <h3>2025</h3>
+          <div class="conf">
+            <h4><span class="en">Conferences</span><span class="zh">会议</span></h4>
+            <ul lang="en">
+              <li><b>CVPR</b> IEEE/CVF Conference on Computer Vision and Pattern Recognition</li>
+              <li><b>AAAI</b> AAAI Conference on Artificial Intelligence</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer><span class="en">© 2026 Leiye Liu. Last updated in December 2026.</span><span class="zh">© 2026 刘垒烨，更新于 2026 年 12 月</span></footer>
+  </div>
+</body>
+</html>
