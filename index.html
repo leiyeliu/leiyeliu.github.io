@@ -128,9 +128,10 @@
             <button type="button" data-show="other"><span class="en">Other</span><span class="zh">其他论文</span> <i></i></button>
           </div>
         </div>
-        <p class="legend"><span class="en">† Equal contribution</span><span class="zh">† 共同第一作者</span></p>
+        <p class="legend"><span class="en">† Equal contribution&emsp;* Corresponding author</span><span class="zh">† 共同第一作者&emsp;* 通讯作者</span></p>
 
         <!-- 每一年是一个 .year，每篇论文是一个 <li>；一作或共同一作写成 <li class="first">，会归到“一作”那一组，篇数自动统计。
+             作者名后面的 † 表示共同一作，* 表示通讯作者；.gist 是论文简介，中英文各一段。
              论文配图放在 images 文件夹，写在 .mark 里的简称后面；海报和幻灯片放在 files 文件夹。 -->
         <div class="year">
           <h3>2026</h3>
@@ -140,10 +141,10 @@
                 <a href="images/h2s.jpg" aria-label="Enlarge figure 放大图片"><img src="images/h2s.jpg" width="1399" height="1374" alt="Motivation of H2S: earlier methods mix up overlapping sounds, H2S separates them and follows each object" loading="lazy"></a></div>
               <div>
                 <h4 lang="en"><a href="https://doi.org/10.1145/3767308.3834908">Hear to See: Discerning Stateful Listening for Audio-Visual Instance Segmentation</a></h4>
-                <p lang="en"><b>Leiye Liu</b>, Miao Zhang, Jiahong Jiang, Jingjing Li, Jialong Zhong, Kai Peng, Tingwei Liu, Wei Ji, Yongri Piao, Huchuan Lu</p>
-                <p lang="en">ACM International Conference on Multimedia (ACM MM), 2026, <span class="keep">pp. 6425–6434</span> <em><span class="en">Oral</span><span class="zh">口头报告</span></em></p>
-                <p class="gist en">H2S separates overlapping sounds, links each one to the right object, and keeps tracking it when audio and video fall out of sync. It reaches 48.54 mAP on AVISeg with a ResNet-50 backbone.</p>
-                <p class="gist zh">H2S 把混在一起的声音拆开，找到每个声音对应的物体，并在音画不同步时保持稳定跟踪。以 ResNet-50 为骨干，在 AVISeg 上达到 48.54 mAP。</p>
+                <p lang="en"><b>Leiye Liu</b>, <span class="keep">Miao Zhang*</span>, Jiahong Jiang, Jingjing Li, Jialong Zhong, Kai Peng, Tingwei Liu, Wei Ji, <span class="keep">Yongri Piao*</span>, Huchuan Lu</p>
+                <p lang="en">ACM International Conference on Multimedia (ACM MM), 2026, <span class="keep">pp. 6425–6434</span> <em class="keep"><span class="en">Oral</span><span class="zh">口头报告</span></em></p>
+                <p class="gist en">Audio-visual instance segmentation outlines and tracks every object that is making a sound. This is hard when sounds overlap, and when an object stays in view after it falls silent. H2S separates the mixed audio and matches each sound to its object, then lets the audio guide a Mamba-based tracker that reacts to sudden changes and stays steady otherwise. It reaches 48.54 mAP on AVISeg with a <span class="keep">ResNet-50</span> backbone, 3.5 points above the AVISM baseline.</p>
+                <p class="gist zh">视听实例分割要找出视频里每个正在发声的物体，逐个分割并持续跟踪。难点在于多种声音会混在一起，物体安静下来后也往往还留在画面中。H2S 先把混合的声音拆开，再从语义到空间逐级找到每个声音对应的物体；同时用声音引导基于 Mamba 的跟踪模块，变化剧烈时侧重当前信息，平稳时沿用历史信息。以 <span class="keep">ResNet-50</span> 为骨干，它在 AVISeg 上达到 48.54 mAP，比基线方法 AVISM 高 3.5 个点。</p>
                 <div class="links">
                   <a href="https://doi.org/10.1145/3767308.3834908"><span class="en">Paper</span><span class="zh">论文</span></a>
                   <a href="https://arxiv.org/abs/2608.03264">arXiv</a>
@@ -166,10 +167,10 @@
                 <a href="images/digraph.jpg" aria-label="Enlarge figure 放大图片"><img src="images/digraph.jpg" width="1400" height="826" alt="Motivation of Di-Graph: slides and genes are fused as a graph, then distilled into a slide-only model" loading="lazy"></a></div>
               <div>
                 <h4 lang="en"><a href="https://doi.org/10.1109/JBHI.2026.3756435">Distilling Hierarchical Reasoning from Pathogenomic Graphs for Survival Analysis</a></h4>
-                <p lang="en"><b>Leiye Liu</b>†, Xinyu Liu†, Miao Zhang, Yongri Piao, Weibing Sun, Feng Tian, Huan Bi, Huchuan Lu</p>
+                <p lang="en"><b>Leiye Liu</b>†, Xinyu Liu†, <span class="keep">Miao Zhang*</span>, <span class="keep">Yongri Piao*</span>, Weibing Sun, Feng Tian, <span class="keep">Huan Bi*</span>, Huchuan Lu</p>
                 <p lang="en">IEEE Journal of Biomedical and Health Informatics, 2026, early access</p>
-                <p class="gist en">Di-Graph fuses pathology slides and genomic data in one graph to predict patient survival, then distills what it learns into a model that needs only the slides.</p>
-                <p class="gist zh">Di-Graph 用图结构融合病理切片和基因数据来预测患者生存期，再把学到的知识蒸馏给只需要切片的模型。</p>
+                <p class="gist en">Genomic data makes survival prediction from pathology slides more accurate, but genomic tests are expensive and often missing in the clinic. <span class="keep">Di-Graph</span> fuses the two in one graph that links tissue regions with functional gene groups. This model then teaches a slide-only student to infer the missing gene features and follow its attention patterns. Using slides alone, the student averages a <span class="keep">C-index</span> of 0.6888 over five TCGA cancer cohorts.</p>
+                <p class="gist zh">把病理切片和基因数据结合起来，能更准确地预测患者生存期，但基因检测成本高，临床上常常缺失。<span class="keep">Di-Graph</span> 用一张图把组织区域和各个基因功能组联系起来，有结构地融合两类数据；再用这个多模态教师模型训练只看切片的学生模型，让学生推断缺失的基因特征，并学习教师的注意力分布。在五个 TCGA 癌症队列上，只用切片的学生模型平均 <span class="keep">C-index</span> 达到 0.6888。</p>
                 <div class="links">
                   <a href="https://doi.org/10.1109/JBHI.2026.3756435"><span class="en">Paper</span><span class="zh">论文</span></a>
                   <a href="https://github.com/1-2-3-72/Di-Graph"><span class="en">Code</span><span class="zh">代码</span></a>
@@ -189,10 +190,10 @@
                 <a href="images/csag.jpg" aria-label="Enlarge figure 放大图片"><img src="images/csag.jpg" width="1399" height="527" alt="Motivation of CSAG: earlier methods segment the man instead of the gun that makes the sound" loading="lazy"></a></div>
               <div>
                 <h4 lang="en"><a href="https://doi.org/10.1016/j.neucom.2026.135290">Cooperative Semantic Alignment and Guidance for Audio-Visual Segmentation</a></h4>
-                <p lang="en">Xianghao Dong†, <b>Leiye Liu</b>†, Miao Zhang, Yongri Piao</p>
+                <p lang="en">Xianghao Dong†, <b>Leiye Liu</b>†, Miao Zhang, <span class="keep">Yongri Piao*</span></p>
                 <p lang="en">Neurocomputing, vol. 708, article 135290, January 2027 (available online)</p>
-                <p class="gist en">CSAG finds the objects that are really making a sound, even when a silent object stands out more, then uses the audio to sharpen their outlines.</p>
-                <p class="gist zh">CSAG 先找准真正在发声的物体，不被更显眼但没有声音的物体误导，再用声音信息把分割边界修得更清晰。</p>
+                <p class="gist en">Audio-visual segmentation models often pick the most eye-catching object, even when something less obvious is making the sound, and their masks tend to have blurry edges. CSAG strengthens less prominent objects and ties each sound to its real source, then uses the audio to bring back fine detail from shallow visual features. It achieves state-of-the-art results on S4 and MS3, with a clear lead on multi-source MS3, and stays competitive on AVSS.</p>
+                <p class="gist zh">视听分割模型常常选中画面里最显眼的物体，真正发声的却可能是不起眼的那个，分割边界也容易模糊。CSAG 先增强不显眼的物体，并滤除声音和画面不一致的信息，让声音对应到真正的声源；再用对齐后的声音语义引导定位，从浅层视觉特征中恢复边界和细节。CSAG 在 S4 和 MS3 上结果领先，多声源的 MS3 优势尤其明显，在 AVSS 上也具有竞争力。</p>
                 <div class="links">
                   <a href="https://doi.org/10.1016/j.neucom.2026.135290"><span class="en">Paper</span><span class="zh">论文</span></a>
                   <details><summary>BibTeX</summary><pre lang="en">@article{dong2027cooperative,
@@ -212,8 +213,10 @@
                 <a href="images/samot.jpg" aria-label="Enlarge figure 放大图片"><img src="images/samot.jpg" width="1400" height="607" alt="Motivation of SAMOT: a man and a dog take turns making sounds, so the active object keeps changing" loading="lazy"></a></div>
               <div>
                 <h4 lang="en"><a href="https://doi.org/10.1145/3767308.3834906">SAMOT: State-Aware Step Modulation and Optimal Transport Matching for Audio-Visual Instance Segmentation</a></h4>
-                <p lang="en">Kai Peng†, Yunzhe Shen†, Miao Zhang, <b>Leiye Liu</b>, Wei Ji, Jingjing Li, Yongri Piao, Huchuan Lu</p>
+                <p lang="en">Kai Peng†, Yunzhe Shen†, <span class="keep">Miao Zhang*</span>, <b>Leiye Liu</b>, Wei Ji, Jingjing Li, <span class="keep">Yongri Piao*</span>, Huchuan Lu</p>
                 <p lang="en">ACM International Conference on Multimedia (ACM MM), 2026, <span class="keep">pp. 8096–8105</span></p>
+                <p class="gist en">In long videos, objects start and stop making sound while staying in view, and audio and visual features are distributed very differently. SAMOT changes how quickly a Mamba model updates its memory as sound and image shift, so it reacts fast and still keeps long-range context. It then pairs sounds with objects by solving an optimal transport problem. On the AVIS benchmark it improves on the AVISM baseline by 3.76 FSLA, 2.75 HOTA and 2.58 mAP.</p>
+                <p class="gist zh">在长视频里，物体一直在画面中，声音却时有时无，声音特征和视觉特征的分布差别也很大。SAMOT 根据时间上的变化和音画差异，动态调整 Mamba 更新记忆的步长，既能快速响应，又能保持长时间的稳定建模；再把声音与物体的配对写成最优传输问题，明确地完成匹配。在 AVIS 基准上，它的 FSLA、HOTA 和 mAP 比基线方法 AVISM 分别高 3.76、2.75 和 2.58。</p>
                 <div class="links">
                   <a href="https://doi.org/10.1145/3767308.3834906"><span class="en">Paper</span><span class="zh">论文</span></a>
                   <a href="https://arxiv.org/abs/2608.08147">arXiv</a>
@@ -234,8 +237,10 @@
                 <a href="images/structmampose.jpg" aria-label="Enlarge figure 放大图片"><img src="images/structmampose.jpg" width="1400" height="1548" alt="Motivation of StructMamPose: flattened joints and a single viewpoint both confuse the model" loading="lazy"></a></div>
               <div>
                 <h4 lang="en"><a href="https://openreview.net/forum?id=2T0kl2qQKB">StructMamPose: From Sequential Perception to Structural Reasoning for 3D Human Pose Estimation</a></h4>
-                <p lang="en">Jiahong Jiang, Miao Zhang, Jingjing Li, <b>Leiye Liu</b>, Yao Cui, Wei Ji, Yongri Piao, Huchuan Lu</p>
+                <p lang="en">Jiahong Jiang, <span class="keep">Miao Zhang*</span>, Jingjing Li, <b>Leiye Liu</b>, Yao Cui, Wei Ji, <span class="keep">Yongri Piao*</span>, Huchuan Lu</p>
                 <p lang="en">International Conference on Machine Learning (ICML), 2026</p>
+                <p class="gist en">Many 3D poses look the same from a single camera, so depth is ambiguous. Mamba adds another problem: it flattens the body into a sequence, which puts unrelated joints next to each other. StructMamPose gives each joint a space-time identity to keep information flowing along the real body structure, and rotates features into virtual views to recover depth. It has the lowest joint error among the compared methods, 36.7 mm on Human3.6M and 14.1 mm on <span class="keep">MPI-INF-3DHP</span>.</p>
+                <p class="gist zh">只靠一个摄像头估计三维人体姿态本来就有歧义，因为许多不同的三维姿态投影到二维后看起来一样。Mamba 又要把人体关节展开成序列，让不相关的关节挨在了一起。StructMamPose 为每个关节加入时空身份，让信息沿真实的人体结构传递；再通过坐标旋转构造虚拟视角，让深度更容易判断。它的关节误差在对比方法中最低，在 Human3.6M 上为 36.7 毫米，在 <span class="keep">MPI-INF-3DHP</span> 上为 14.1 毫米。</p>
                 <div class="links">
                   <a href="https://openreview.net/forum?id=2T0kl2qQKB"><span class="en">Paper</span><span class="zh">论文</span></a>
                   <a href="https://github.com/JJHss6/StructMamPose"><span class="en">Code</span><span class="zh">代码</span></a>
@@ -254,8 +259,10 @@
                 <a href="images/adasurvmamba.jpg" aria-label="Enlarge figure 放大图片"><img src="images/adasurvmamba.jpg" width="1400" height="828" alt="Overview of AdaSurvMamba: feature extraction, importance-aware reconstruction and semantic scanning" loading="lazy"></a></div>
               <div>
                 <h4 lang="en"><a href="https://doi.org/10.1007/978-3-032-38172-9_2">AdaSurvMamba: Dynamic Fusion and Semantic Scanning for Multimodal Survival Analysis</a></h4>
-                <p lang="en">Jialong Zhong, Tingwei Liu, Baokun Yue, Jingjing Li, Yongri Piao, Miao Zhang, <b>Leiye Liu</b>, Jiahong Jiang, Wei Ji, Huchuan Lu</p>
+                <p lang="en">Jialong Zhong, Tingwei Liu, Baokun Yue, Jingjing Li, <span class="keep">Yongri Piao*</span>, <span class="keep">Miao Zhang*</span>, <b>Leiye Liu</b>, Jiahong Jiang, Wei Ji, Huchuan Lu</p>
                 <p lang="en">Medical Image Computing and Computer Assisted Intervention (MICCAI), 2026, <span class="keep">pp. 14–24</span></p>
+                <p class="gist en">How much pathology slides and genomic data reveal about survival differs from patient to patient, yet most methods fuse them with a fixed strength. AdaSurvMamba weighs each source for the whole patient and for each local feature, and adjusts the fusion to match. It also reorders scattered tissue patches and gene features by meaning, so that related ones are read together. It outperforms all compared methods on five TCGA cancer cohorts.</p>
+                <p class="gist zh">病理切片和基因数据对预后判断的价值因人而异，多数方法却用固定的强度融合它们。AdaSurvMamba 从患者整体和局部特征两个层面评估每类数据的重要性，动态调整融合强度；再按语义重新排列分散的组织区域和基因特征，让相关内容连在一起读取。在五个 TCGA 癌症队列上，它都优于所有对比方法。</p>
                 <div class="links">
                   <a href="https://doi.org/10.1007/978-3-032-38172-9_2"><span class="en">Paper</span><span class="zh">论文</span></a>
                   <a href="https://arxiv.org/abs/2607.16260">arXiv</a>
@@ -276,8 +283,10 @@
                 <a href="images/favs.jpg" aria-label="Enlarge figure 放大图片"><img src="images/favs.jpg" width="1400" height="919" alt="Motivation of FAVS: high frequencies carry detail in video but noise in audio" loading="lazy"></a></div>
               <div>
                 <h4 lang="en"><a href="https://doi.org/10.1109/TIP.2026.3746987">Frequency-Domain Decomposition and Recomposition for Robust Audio-Visual Segmentation</a></h4>
-                <p lang="en">Kai Peng†, Yunzhe Shen†, Miao Zhang, Jia Wang, <b>Leiye Liu</b>, Wei Ji, Jingjing Li, Yongri Piao, Huchuan Lu</p>
+                <p lang="en">Kai Peng†, Yunzhe Shen†, <span class="keep">Miao Zhang*</span>, Jia Wang, <b>Leiye Liu</b>, Wei Ji, Jingjing Li, <span class="keep">Yongri Piao*</span>, Huchuan Lu</p>
                 <p lang="en">IEEE Transactions on Image Processing, vol. 35, <span class="keep">pp. 11364–11376</span>, 2026</p>
+                <p class="gist en">High frequencies often carry noise in audio, but in video they hold the edges and textures that precise masks depend on. Most methods fuse the two without considering this. FAVS splits both signals into frequency bands, suppresses audio noise, keeps visual detail, and recombines the bands with a mixture of experts so that sound and image stay consistent. It achieves state-of-the-art results on the S4, MS3 and AVSS benchmarks.</p>
+                <p class="gist zh">高频成分在声音和图像里的含义不同：声音的高频常夹杂大量噪声，图像的高频却保留着物体的边缘和纹理，而多数方法在融合时忽略了这一点。FAVS 把两种信号分解到不同频段，抑制声音中的噪声，保留图像细节，再用混合专家网络重新组合，让声音和画面的语义保持一致。它在 S4、MS3 和 AVSS 三个基准上结果领先。</p>
                 <div class="links">
                   <a href="https://doi.org/10.1109/TIP.2026.3746987"><span class="en">Paper</span><span class="zh">论文</span></a>
                   <a href="https://arxiv.org/abs/2509.18912">arXiv</a>
@@ -299,8 +308,10 @@
                 <a href="images/sdavs.jpg" aria-label="Enlarge figure 放大图片"><img src="images/sdavs.jpg" width="1400" height="564" alt="Motivation of SDAVS: audio noise leads earlier methods to segment the wrong object" loading="lazy"></a></div>
               <div>
                 <h4 lang="en"><a href="https://doi.org/10.1109/TMM.2026.3701207">Selective Noise Suppression and Discriminative Mutual Interaction for Robust Audio-Visual Segmentation</a></h4>
-                <p lang="en">Kai Peng†, Yunzhe Shen†, Miao Zhang, <b>Leiye Liu</b>, Yidong Han, Wei Ji, Jingjing Li, Yongri Piao, Huchuan Lu</p>
+                <p lang="en">Kai Peng†, Yunzhe Shen†, <span class="keep">Miao Zhang*</span>, <b>Leiye Liu</b>, Yidong Han, Wei Ji, Jingjing Li, <span class="keep">Yongri Piao*</span>, Huchuan Lu</p>
                 <p lang="en">IEEE Transactions on Multimedia, vol. 28, <span class="keep">pp. 9989–10001</span>, 2026</p>
+                <p class="gist en">Background noise in the audio can mislead a segmentation model, and the visual side may highlight objects that are silent. SDAVS filters the audio before fusion, keeping only the cues that relate to the picture. Sound and vision then guide each other until they agree on the object that is sounding. It achieves state-of-the-art results on AVSBench, with the largest gain when several sources sound at once (2.6 points on MS3).</p>
+                <p class="gist zh">声音里的背景噪声会误导分割模型，视觉信息又可能突出并没有发声的物体。SDAVS 在融合之前先清理声音，保留与画面相关的线索，滤掉无关干扰；再让声音和视觉双向引导，逐步对准真正发声的物体。它在 AVSBench 上结果领先，多声源场景提升最明显，在 MS3 上提高了 2.6 个点。</p>
                 <div class="links">
                   <a href="https://doi.org/10.1109/TMM.2026.3701207"><span class="en">Paper</span><span class="zh">论文</span></a>
                   <a href="https://arxiv.org/abs/2603.14203">arXiv</a>
@@ -322,8 +333,10 @@
                 <a href="images/featstaindiff.jpg" aria-label="Enlarge figure 放大图片"><img src="images/featstaindiff.jpg" width="1400" height="391" alt="Motivation of FeatStainDiff: translating features rather than pixels from H&amp;E to IHC staining" loading="lazy"></a></div>
               <div>
                 <h4 lang="en"><a href="https://doi.org/10.1016/j.media.2026.104138">Diffusion-Based Cross-Staining Feature Transformation for Whole Slide Image Analysis: From H&amp;E to IHC Representation Learning</a></h4>
-                <p lang="en">Jialong Zhong, Miao Zhang, <b>Leiye Liu</b>, Tingwei Liu, Jiahong Jiang, Yongri Piao, Rui Xu, Feng Tian, Weibing Sun, Huan Bi, Huchuan Lu</p>
+                <p lang="en">Jialong Zhong, <span class="keep">Miao Zhang*</span>, <b>Leiye Liu</b>, Tingwei Liu, Jiahong Jiang, <span class="keep">Yongri Piao*</span>, Rui Xu, Feng Tian, Weibing Sun, Huan Bi, Huchuan Lu</p>
                 <p lang="en">Medical Image Analysis, vol. 112, article 104138, July 2026</p>
+                <p class="gist en">Routine H&amp;E staining is cheap, but seeing specific proteins requires IHC staining, which costs more and can take days. Most earlier work generates IHC images pixel by pixel. FeatStainDiff uses a diffusion model to turn H&amp;E features directly into IHC features, keeping the diagnostic meaning and handling the gap between the two stains in the frequency domain. It outperforms existing methods on two virtual staining datasets and two whole-slide classification benchmarks.</p>
+                <p class="gist zh">常规的 H&amp;E 染色成本低，但要看到特定蛋白的表达，需要做成本更高、耗时可达数天的 IHC 染色。以往方法大多逐像素生成 IHC 图像。FeatStainDiff 用扩散模型把 H&amp;E 特征直接转换成 IHC 特征，转换时保留诊断相关的语义，并在频域中处理两种染色的分布差异。它在两个虚拟染色数据集和两个全切片分类基准上都优于现有方法。</p>
                 <div class="links">
                   <a href="https://doi.org/10.1016/j.media.2026.104138"><span class="en">Paper</span><span class="zh">论文</span></a>
                   <details><summary>BibTeX</summary><pre lang="en">@article{zhong2026featstaindiff,
@@ -343,8 +356,10 @@
                 <a href="images/classsensitive.jpg" aria-label="Enlarge figure 放大图片"><img src="images/classsensitive.jpg" width="1400" height="1128" alt="Existing semi-supervised methods compared with the class-sensitive approach" loading="lazy"></a></div>
               <div>
                 <h4 lang="en"><a href="https://doi.org/10.1109/JBHI.2026.3702069">Class Sensitive Calibration and Discrepancy-Aware Synthesis for Semi-Supervised Medical Image Segmentation</a></h4>
-                <p lang="en">Tingwei Liu†, Ning Ma†, Yongri Piao, <b>Leiye Liu</b>, Miao Zhang, Weibing Sun, Feng Tian, Huan Bi, Huchuan Lu</p>
+                <p lang="en">Tingwei Liu†, Ning Ma†, <span class="keep">Yongri Piao*</span>, <b>Leiye Liu</b>, Miao Zhang, Weibing Sun, Feng Tian, Huan Bi, Huchuan Lu</p>
                 <p lang="en">IEEE Journal of Biomedical and Health Informatics, 2026, early access</p>
+                <p class="gist en">Labeling medical scans is costly, so semi-supervised methods learn from a few labeled scans and many unlabeled ones. They struggle when the two sets differ and when small organs take up only a tiny share of each scan. This work calibrates predictions class by class, and has a diffusion model generate extra samples for the classes that perform poorly. On Synapse and AMOS it outperforms existing methods, especially on small organs.</p>
+                <p class="gist zh">标注医学影像成本很高，半监督方法因此用少量有标注和大量无标注的数据来训练。但当两部分数据分布不一致，或小器官只占影像很小一部分时，效果会明显下降。这项工作根据模型对每个类别的预测是否稳定、是否容易混淆，逐类校准预测；再让扩散模型为表现较差的类别生成更多样本。在 Synapse 和 AMOS 数据集上，它优于现有方法，小器官的提升尤其明显。</p>
                 <div class="links">
                   <a href="https://doi.org/10.1109/JBHI.2026.3702069"><span class="en">Paper</span><span class="zh">论文</span></a>
                   <details><summary>BibTeX</summary><pre lang="en">@article{liu2026class,
@@ -363,8 +378,10 @@
                 <a href="images/prostate.jpg" aria-label="Enlarge figure 放大图片"><img src="images/prostate.jpg" width="1400" height="471" alt="Attention to the core and the boundary changes over the denoising steps, unlike in earlier methods" loading="lazy"></a></div>
               <div>
                 <h4 lang="en"><a href="https://doi.org/10.1016/j.patcog.2026.115260">Dynamic Region Focus Meets Temporal Distillation: A One-Step Diffusion Model for Prostate Segmentation</a></h4>
-                <p lang="en">Tingwei Liu, Fengqi Liu, Miao Zhang, <b>Leiye Liu</b>, Jialong Zhong, Yongri Piao, Weibing Sun, Feng Tian, Huan Bi, Huchuan Lu</p>
+                <p lang="en">Tingwei Liu, Fengqi Liu, Miao Zhang, <b>Leiye Liu</b>, Jialong Zhong, <span class="keep">Yongri Piao*</span>, Weibing Sun, Feng Tian, Huan Bi, Huchuan Lu</p>
                 <p lang="en">Pattern Recognition, vol. 184, article 115260, April 2027 (available online)</p>
+                <p class="gist en">Diffusion models segment the prostate well, but their many denoising steps are too slow for real-time use, and every step extracts the same features. This work teaches the model to focus on the core of the prostate in early steps and on its boundary in later ones, then distills the whole process into a single step. The result runs about 240 times faster than a standard diffusion model (DDPM) with almost no loss in accuracy on MRI and ultrasound data.</p>
+                <p class="gist zh">扩散模型能较好地分割前列腺，但每一步去噪都提取同样的特征，而且步数很多，难以实时使用。这项工作先让模型在去噪早期关注前列腺的主体，后期转向边界；再把多步过程蒸馏成一步。单步模型的推理速度约为标准扩散模型（DDPM）的 240 倍，精度几乎没有下降，并在三个 MRI 和一个超声数据集上得到验证。</p>
                 <div class="links">
                   <a href="https://doi.org/10.1016/j.patcog.2026.115260"><span class="en">Paper</span><span class="zh">论文</span></a>
                   <details><summary>BibTeX</summary><pre lang="en">@article{liu2027dynamic,
@@ -390,10 +407,10 @@
                 <a href="images/defmamba.jpg" aria-label="Enlarge figure 放大图片"><img src="images/defmamba.jpg" width="1399" height="1270" alt="Motivation of DefMamba: fixed scanning orders compared with deformable scanning that follows the object" loading="lazy"></a></div>
               <div>
                 <h4 lang="en"><a href="https://openaccess.thecvf.com/content/CVPR2025/html/Liu_DefMamba_Deformable_Visual_State_Space_Model_CVPR_2025_paper.html">DefMamba: Deformable Visual State Space Model</a></h4>
-                <p lang="en"><b>Leiye Liu</b>, Miao Zhang, Jihao Yin, Tingwei Liu, Wei Ji, Yongri Piao, Huchuan Lu</p>
+                <p lang="en"><b>Leiye Liu</b>, <span class="keep">Miao Zhang*</span>, Jihao Yin, Tingwei Liu, Wei Ji, <span class="keep">Yongri Piao*</span>, Huchuan Lu</p>
                 <p lang="en">IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2025, <span class="keep">pp. 8838–8847</span></p>
-                <p class="gist en">DefMamba is a vision backbone whose scanning path bends to follow image content, instead of reading every image in a fixed order.</p>
-                <p class="gist zh">DefMamba 是一种视觉骨干网络，扫描路径会随图像内容变形，不再按固定顺序读取每张图像。</p>
+                <p class="gist en">Mamba reads an image as a one-dimensional sequence, and most vision versions scan it in a fixed order that separates neighboring pixels and loses object structure. DefMamba learns where to read and in what order from the image itself, so its scan follows object shapes and picks up small changes in detail. As a general-purpose backbone it reaches 84.2% <span class="keep">top-1</span> accuracy on ImageNet, and matches or outperforms earlier Mamba-style backbones in detection and segmentation.</p>
+                <p class="gist zh">Mamba 要把图像展开成一维序列来读取。多数视觉方法用固定的顺序扫描，原本相邻的像素被拆开，物体的结构信息也随之丢失。DefMamba 让扫描路径可以变形：读哪些点、按什么顺序读，都根据图像内容学习得到，因此路径能贴合物体形状，也更容易捕捉细节变化。作为通用骨干网络，它在 ImageNet 上的 <span class="keep">Top-1</span> 准确率达到 84.2%，在分类、检测和分割任务上持平或优于此前的同类模型。</p>
                 <div class="links">
                   <a href="https://openaccess.thecvf.com/content/CVPR2025/html/Liu_DefMamba_Deformable_Visual_State_Space_Model_CVPR_2025_paper.html"><span class="en">Paper</span><span class="zh">论文</span></a>
                   <a href="https://arxiv.org/abs/2504.05794">arXiv</a>
@@ -420,8 +437,10 @@
                 <a href="images/cridiff.jpg" aria-label="Enlarge figure 放大图片"><img src="images/cridiff.jpg" width="1400" height="671" alt="Overview of CriDiff: generative pre-training, then criss-cross injection of boundary and core features" loading="lazy"></a></div>
               <div>
                 <h4 lang="en"><a href="https://doi.org/10.1007/978-3-031-72111-3_10">CriDiff: Criss-Cross Injection Diffusion Framework via Generative Pre-train for Prostate Segmentation</a></h4>
-                <p lang="en">Tingwei Liu, Miao Zhang, <b>Leiye Liu</b>, Jialong Zhong, Shuyao Wang, Yongri Piao, Huchuan Lu</p>
+                <p lang="en">Tingwei Liu, Miao Zhang, <b>Leiye Liu</b>, Jialong Zhong, Shuyao Wang, <span class="keep">Yongri Piao*</span>, Huchuan Lu</p>
                 <p lang="en">Medical Image Computing and Computer Assisted Intervention (MICCAI), 2024, <span class="keep">pp. 102–112</span></p>
+                <p class="gist en">The prostate looks similar to the tissue around it, so its edges are hard to segment. CriDiff learns edge and core features in two parallel branches, then feeds them crosswise into a diffusion model so that high-level and low-level information support each other. The model first learns to generate prostate images, which narrows the gap between image and diffusion features. On three MRI datasets it improves IoU by 2.1% and lowers surface distance error (ASD) by 8.5% on average over the next best method.</p>
+                <p class="gist zh">前列腺和周围组织外观相似，边缘很难分准。CriDiff 是一个扩散模型，用两个并行分支分别学习边缘特征和主体特征，再交叉注入网络，让高层和低层信息互相补充；训练时先学习生成前列腺图像，缩小图像特征与扩散特征之间的差距。在三个 MRI 数据集上，与次优方法相比，IoU 平均提高 2.1%，表面距离误差（ASD）平均降低 8.5%。</p>
                 <div class="links">
                   <a href="https://doi.org/10.1007/978-3-031-72111-3_10"><span class="en">Paper</span><span class="zh">论文</span></a>
                   <a href="https://arxiv.org/abs/2406.14186">arXiv</a>
